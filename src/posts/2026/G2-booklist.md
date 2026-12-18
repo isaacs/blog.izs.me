@@ -10,6 +10,9 @@ G2](/2025/10/church-of-gravitationism/).
 
 ## Daniel C. Dennett _I've Been Thinking_
 
+[📖](https://www.amazon.com/dp/0393868052) ·
+[👂](https://www.audible.com/pd/Ive-Been-Thinking-Audiobook/B0CBN929SD)
+
 I started out the year with Daniel C. Dennett's end of life
 memoir.
 
@@ -31,12 +34,15 @@ title="IP steam AHL uh jee">`ˌɪpstimˈɑː.lə.dʒi`</abbr>, for
 example. And "epistemological" becomes <abbr title="IP steam
 LOgical">`ˌɪpstimˈlɑːdʒɪkl̩`</abbr>.
 
-## Virginia Postrell _The Fabric of Civilization_
+## Virginia Postrel _The Fabric of Civilization_
 
-I was super excited about this book; I remember liking Virgina
-Postrell in college, and textiles are the unsung heroes of human
+[📖](https://www.amazon.com/Fabric-Civilization-Textiles-Made-World/dp/1541617606) ·
+[👂](https://www.audible.com/pd/The-Fabric-of-Civilization-Audiobook/B0FY7Q7GTY)
+
+I was super excited about this book; I remember liking Virginia
+Postrel in college, and textiles are the unsung heroes of human
 cultural evolution. But to my surprise, I bounced off it pretty
-hard. Postrell keeps using lines like "A researcher found.." and
+hard. Postrel keeps using lines like "A researcher found.." and
 "A team in Turkey uncovered..." and I'm like, ok? **Which** team?
 **Which** researcher?
 
@@ -47,6 +53,9 @@ could've been a medium sized tweet thread.
 
 ## Iain M. Banks _Transition_
 
+[📖](https://www.amazon.com/Transition-Iain-M-Banks/dp/0316071986) ·
+[👂](https://www.audible.com/pd/Transition-Audiobook/B002V0JRLU)
+
 What if quantum leap, but there's a whole community of people who
 can do it? (Also, sex!)
 
@@ -56,6 +65,9 @@ through multiple dimensions, with lots of spy shit and plenty of
 sex.
 
 ## Jason Pargin _What the Hell Did I Just Read?_
+
+[📖](https://www.amazon.com/What-Hell-Did-Just-Read/dp/1250135311) ·
+[👂](https://www.audible.com/pd/What-the-Hell-Did-I-Just-Read-Audiobook/B074VHG9DV)
 
 Hungry for dessert after that sugary meal, I read my second
 Pargin novel. I have to say, this guy's stuff is really weird. I
@@ -68,6 +80,9 @@ does it justice. It's like he's playing calvinball with the plot,
 just constant unexpected curveballs.
 
 ## David Reich _Who We Are And How We Got Here?_
+
+[📖](https://www.amazon.com/Who-Are-How-Got-Here/dp/1101873469) ·
+[👂](https://www.audible.com/pd/Who-We-Are-and-How-We-Got-Here-Audiobook/B07DNF98YS)
 
 This book is 8 years old now, but it's still one of the best
 breakdowns of the current understanding of human evolutionary
@@ -87,6 +102,9 @@ Fascinating stuff.
 
 ## Iain M. Banks _Feersum Endjinn_
 
+[📖](https://www.amazon.com/Feersum-Endjinn-Novel-Iain-Banks/dp/0553374591) ·
+[👂](https://www.audible.com/pd/Feersum-Endjinn-Audiobook/B00ANZ9EM2)
+
 Another non-Culture Banks book. But it has a somewhat more
 "Cultury" vibe than Transition. Pretty fun adventure that keeps
 the pace moving and doesn't ever lag, but nothing too deep or
@@ -98,6 +116,9 @@ skyscrapers stretching from deep underground all the way up to
 the edge of space.
 
 ## Andy Clark _The Experience Machine_
+
+[📖](https://www.amazon.com/Experience-Machine-Minds-Predict-Reality/dp/1524748455) ·
+[👂](https://www.audible.com/pd/The-Experience-Machine-Audiobook/B0BFFVM5HC)
 
 This is a quick read, but one of those "reformat your mind" types
 of books. Clark goes through many recent discoveries in cognitive
@@ -116,6 +137,9 @@ Highly recommend. I love this.
 
 ## Daniel C. Dennett _Kinds of Minds_
 
+[📖](https://www.amazon.com/Kinds-Minds-Understanding-Consciousness-Science/dp/0465073514) ·
+[👂](https://www.audible.com/pd/Kinds-of-Minds-Audiobook/150199610X)
+
 This went quick, because I've already read a lot of the source
 material when it was in other forms (essays, etc.)
 
@@ -126,6 +150,9 @@ already familiar with his work, and saving this if you want a
 deep dive in this particular facet.
 
 ## Iain M. Banks _The State of the Art_
+
+[📖](https://www.amazon.com/State-Art-Culture-Iain-Banks/dp/0316565644) ·
+[👂](https://www.audible.com/pd/The-State-of-the-Art-Audiobook/B0BWGWKVN5)
 
 A bunch of short stories in the Culture universe.
 
@@ -139,6 +166,9 @@ It's us. Hijinx ensue.
 
 ## Ann Leckie _Radiant Star_
 
+[📖](https://www.amazon.com/Radiant-Star-Ann-Leckie/dp/0316290351) ·
+[👂](https://www.audible.com/pd/Radiant-Star-Audiobook/B0FRQ61TLD)
+
 A master class in character exploration, as always. "Oops, all
 villians", even more than usual in an Ann Leckie book. One of the
 best depictions of a narcissistic failson I've ever read. Like,
@@ -151,6 +181,9 @@ Imperial Radch trilogy while the Imperial Radch trilogy is
 happening in the background".
 
 ## Daniel C. Dennett _From Bacteria to Bach and Back_
+
+[📖](https://www.amazon.com/dp/0393355500) ·
+[👂](https://www.audible.com/pd/From-Bacteria-to-Bach-and-Back-Audiobook/B01MYBBU13)
 
 This is, so far, the best book of Dennett's that I've read. It
 lays out his whole theoretical framework of memetics, cultural
@@ -167,13 +200,13 @@ how it works is basically frozen in the early 90s internet.
 
 ## <abbr title="Cory Doctorow">Согу Докторов</abbr> _The Reverse Centaur's Guide to Life After AI_
 
+[📖](https://bookshop.org/p/books/the-reverse-centaur-s-guide-to-life-after-ai-how-to-think-about-artificial-intelligence-before-it-s-too-late-cory-doctorow/ac86987834ee96c2) ·
+[👂](https://audiobookstore.com/audiobooks/the-reverse-centaurs-guide-to-life-after-ai)
+
 If you're feeling salty about AI, you should get this book. I
-recommend the audiobook, which he narrates himself. The
-audiobook is not available on Amazon [for
-reasons](https://www.audible.com/pd/Why-None-of-My-Books-Are-Available-on-Audible-Audiobook/B0B7KH8KSD),
-so you'll have to get it on [the audiobook
-store](https://audiobookstore.com/audiobooks/the-reverse-centaurs-guide-to-life-after-ai)
-or [his website](https://shop.craphound.com).
+recommend the audiobook, which he narrates himself. The paper
+book and audiobook are not available on Amazon [for
+reasons](https://www.audible.com/pd/Why-None-of-My-Books-Are-Available-on-Audible-Audiobook/B0B7KH8KSD).
 
 It's amazing that his grasp of the technological and capitalistic
 power dynamics is so subtle and profound, while his grasp of
