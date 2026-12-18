@@ -3,13 +3,12 @@ name: deploy
 # Build main and deploy it to Netlify.
 #
 # The build leaves out posts dated in the future (see .eleventy.js).
-# The scheduled run publishes each post when its date comes.
+# The Cloudflare Worker in cloudflare/ starts this workflow on a
+# timer, which publishes each post when its date comes.
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 concurrency: deploy
@@ -32,11 +31,11 @@ jobs:
 
       - run: npm run build
 
-      # A scheduled run deploys only when the set of pages is not
-      # the same as the live site.
+      # A push always deploys. A timed run deploys only when the set
+      # of pages is not the same as the live site.
       - name: Compare pages with the live site
         id: live
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'push'
         shell: bash
         run: |
           if diff \
