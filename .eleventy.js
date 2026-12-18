@@ -9,6 +9,17 @@ const { inspect } = require("node:util")
 module.exports = function (eleventyConfig) {
   eleventyConfig.setQuietMode(true)
   eleventyConfig.setUseGitIgnore(false);
+  // Leave out anything dated in the future. The scheduled deploy
+  // publishes it when its date comes. The dev server still shows it.
+  eleventyConfig.addPreprocessor("future", "*", (data) => {
+    if (
+      process.env.ELEVENTY_RUN_MODE === "build" &&
+      new Date(data.date) > new Date()
+    ) {
+      return false;
+    }
+  });
+
   // Add plugins
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginSyntaxHighlight);
