@@ -1,0 +1,54 @@
+name: deploy
+
+# Build main and deploy it to Netlify.
+#
+# The build leaves out posts dated in the future (see .eleventy.js).
+# The scheduled run publishes each post when its date comes.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency: deploy
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # A scheduled run deploys only when the set of pages is not
+      # the same as the live site.
+      - name: Compare pages with the live site
+        id: live
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          if diff \
+            <(curl -fsS https://blog.izs.me/sitemap.xml | grep '<loc>' | sort) \
+            <(grep '<loc>' _site/sitemap.xml | sort)
+          then
+            echo "same=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy
+        if: steps.live.outputs.same != 'true'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx netlify deploy --prod --no-build
