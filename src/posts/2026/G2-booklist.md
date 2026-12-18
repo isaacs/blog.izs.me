@@ -162,7 +162,7 @@ faced and naive, on her first mission, to investigate a backwater
 planet on the far side of the galaxy so that The Minds can decide
 if it should be contacted, destroyed, or left to its own fate.
 
-It's us. Hijinx ensue.
+It's <abbr title="that is, Earth">us</abbr>. Hijinx ensue.
 
 ## Ann Leckie _Radiant Star_
 
@@ -212,7 +212,7 @@ It's amazing that his grasp of the technological and capitalistic
 power dynamics is so subtle and profound, while his grasp of
 philosophy of mind and the technology itself is _so **so** bad_.
 
-Мистер Докторов is bit of a crank, but he's a delightful crank.
+Товарищ Докторов is bit of a crank, but he's a delightful crank.
 
 ## Next year
 
