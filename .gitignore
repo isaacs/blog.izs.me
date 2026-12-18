@@ -6,3 +6,4 @@ src/drafts/*
 
 # Local Netlify folder
 .netlify
+/.env
