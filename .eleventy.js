@@ -1,12 +1,18 @@
-const { DateTime } = require("luxon");
-const fs = require("fs");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
-const pluginSyntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const markdownIt = require("markdown-it");
-const markdownItAnchor = require("markdown-it-anchor");
-const { inspect } = require("node:util")
+import { DateTime } from "luxon";
+import fs from "node:fs";
+import { dirname, resolve } from "node:path";
+import { inspect } from "node:util";
+import pluginRss from "@11ty/eleventy-plugin-rss";
+import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import tumble from "@isaacs/njk-tumble";
+import * as cheerio from "cheerio";
+import lodash from "lodash";
+import markdownIt from "markdown-it";
+import markdownItAnchor from "markdown-it-anchor";
 
-module.exports = function (eleventyConfig) {
+const { kebabCase } = lodash;
+
+export default function (eleventyConfig) {
   eleventyConfig.setQuietMode(true)
   eleventyConfig.setUseGitIgnore(false);
   // Leave out anything dated in the future. The scheduled deploy
@@ -96,8 +102,6 @@ module.exports = function (eleventyConfig) {
     );
   }
 
-  const cheerio = require("cheerio");
-  const { dirname, resolve } = require("path");
   eleventyConfig.addNunjucksFilter("localImage", (content, page) => {
     const $ = cheerio.load(content);
     for (const img of $("img[src]")) {
@@ -108,10 +112,7 @@ module.exports = function (eleventyConfig) {
     return $("body").html();
   });
 
-  eleventyConfig.addNunjucksAsyncFilter(
-    "tumble",
-    require("@isaacs/njk-tumble")
-  );
+  eleventyConfig.addNunjucksAsyncFilter("tumble", tumble);
   eleventyConfig.addNunjucksFilter("draftPermalink", (slug, page) => {
     const { fileSlug } = page;
     if (!slug) slug = fileSlug;
@@ -128,7 +129,6 @@ module.exports = function (eleventyConfig) {
     return `/${d.getUTCFullYear()}/${m}/${slug}`;
   });
 
-  const { kebabCase } = require("lodash");
   eleventyConfig.addNunjucksFilter(
     "tagPermalink",
     (tag) => `/tagged/${kebabCase(tag)}`

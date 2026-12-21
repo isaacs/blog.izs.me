@@ -1,11 +1,14 @@
-const { dirname, resolve } = require('path')
-const { readFileSync, writeFileSync, mkdirSync } = require('fs')
-const sharp = require('sharp')
-const url = require('url')
-const https = require('https')
-const cheerio = require('cheerio')
+import { dirname, resolve } from 'node:path'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import https from 'node:https'
+import url from 'node:url'
+import { inspect } from 'node:util'
+import * as cheerio from 'cheerio'
+import sharp from 'sharp'
+
+const __dirname = import.meta.dirname
 const cache = resolve(__dirname, '.cache')
-const { createHash } = require('crypto')
 const hash = s => createHash('sha512').update(s).digest('hex')
 
 try {
@@ -105,7 +108,7 @@ const photoSet = async ({ page, dir, maxWidth, urlDir }, photos) => {
     ? singlePhoto(set, maxWidth)
     : multiplePhotos(set, maxWidth)
 
-  return require('util').inspect({ arg, photos })
+  return inspect({ arg, photos })
 }
 
 const singlePhoto = (set, maxWidth) => {
@@ -288,4 +291,4 @@ const mediaWidth = (node, width) => {
   parent.css('padding-top', `${aspect}%`)
 }
 
-module.exports = (page, data, cb) => tumble(page, data).then(html => cb(null, html), cb)
+export default (page, data, cb) => tumble(page, data).then(html => cb(null, html), cb)
