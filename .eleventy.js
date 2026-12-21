@@ -9,6 +9,7 @@ import * as cheerio from "cheerio";
 import lodash from "lodash";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
+import { GravitationismDate } from "gravitationism-calendar";
 
 const { kebabCase } = lodash;
 
@@ -48,6 +49,10 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("escapeHashes", (s) => {
     return s.split("#").join("%23");
+  });
+
+  eleventyConfig.addFilter("gravitationismDate", (dateObj) => {
+    return new GravitationismDate(dateObj).toString()
   });
 
   eleventyConfig.addFilter("readableDate", (dateObj) => {

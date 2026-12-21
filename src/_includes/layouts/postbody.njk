@@ -38,7 +38,7 @@ tag-{{tag | safe}}{{" "}}
 {%- if type != "static" %}
 <a href="{{ pageUrl }}" class="post-tag post-date"><time datetime="{{
   page.date | htmlDateString
-}}">{{ page.date | readableDate }}</time></a>
+}}">{{ page.date | gravitationismDate }}</time></a>
 {%- endif %}
 
 {%- for tag in tags | filterTagList -%}
