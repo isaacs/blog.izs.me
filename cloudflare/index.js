@@ -1,8 +1,9 @@
 // Cloudflare Worker for blog.izs.me.
 //
 // Cloudflare serves the files in _site directly. This code runs only
-// when no file matches the request path. It also runs on a timer, to
-// start a build when a scheduled post comes due.
+// for the home page, and when no file matches the request path. It
+// also runs on a timer, to start a build when a scheduled post comes
+// due.
 //
 // DEPLOY_HOOK_URL is a secret. It is the URL of a Workers Builds
 // deploy hook for the main branch.
@@ -51,6 +52,13 @@ const media = async (request, env, key) => {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/") {
+      // only cache for 1 hour, so that new posts show
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set("cache-control", "public, max-age=3600");
+      return new Response(res.body, { status: res.status, headers });
+    }
     const to = redirect(url.pathname);
     if (to && to !== url.pathname) {
       return Response.redirect(new URL(to, url), 301);

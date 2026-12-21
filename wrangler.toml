@@ -7,6 +7,8 @@ workers_dev = true
 directory = "_site"
 binding = "ASSETS"
 not_found_handling = "404-page"
+# The Worker sets the Cache-Control header of the home page.
+run_worker_first = ["/"]
 
 # Holds the files that are too large to be assets. Each key is the
 # URL path with no leading slash.

@@ -1,6 +1,9 @@
 # When more than one rule matches, Cloudflare joins the values. So
 # each rule after the first removes the default Cache-Control before
 # it sets its own.
+#
+# A rule for "/" cannot do that, because Cloudflare applies it before
+# "/*". The Worker in cloudflare/index.js sets the header for "/".
 
 # everything by default, cache 1 week
 /*
@@ -8,11 +11,6 @@
   X-Frame-Options: DENY
   X-XSS-Protection: 1; mode=block
   Cache-Control: public, max-age=604800
-
-# root, only cache for 1 hour
-https://:host/
-  ! Cache-Control
-  Cache-Control: public, max-age=3600
 
 # cache feeds 1 month
 /feed/*
