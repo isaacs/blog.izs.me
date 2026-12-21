@@ -219,4 +219,4 @@ philosophy of mind and the technology itself is _so **so** bad_.
 * Douglas R. Hofstadter _I am a Strange Loop_
 
 _This entire idea is blatantly copied [from
-Emily](https://emilylaskin.com/2025/12/2025readinglist/)._
+Emily](https://emilylaskin.com/2026/12/2026readinglist/)._
