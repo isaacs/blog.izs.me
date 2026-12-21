@@ -11,13 +11,21 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.setUseGitIgnore(false);
   // Leave out anything dated in the future. The scheduled deploy
   // publishes it when its date comes. The dev server still shows it.
+  // The Worker in cloudflare/index.js reads next-publish.json to know
+  // when to start the next build.
+  let nextPublish = null;
   eleventyConfig.addPreprocessor("future", "*", (data) => {
-    if (
-      process.env.ELEVENTY_RUN_MODE === "build" &&
-      new Date(data.date) > new Date()
-    ) {
+    const date = new Date(data.date);
+    if (process.env.ELEVENTY_RUN_MODE === "build" && date > new Date()) {
+      if (nextPublish === null || date < nextPublish) nextPublish = date;
       return false;
     }
+  });
+  eleventyConfig.on("eleventy.after", ({ directories }) => {
+    fs.writeFileSync(
+      directories.output + "next-publish.json",
+      JSON.stringify(nextPublish && nextPublish.getTime()),
+    );
   });
 
   // Add plugins
@@ -26,6 +34,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy(
     "src/**/*.{jpg,png,gif,mp3,mp4,pdf,css,ico,woff2}"
   );
+  eleventyConfig.addPassthroughCopy("src/_headers");
+  eleventyConfig.addPassthroughCopy("src/.assetsignore");
 
   // Alias `layout: post` to `layout: layouts/post.njk`
   eleventyConfig.addLayoutAlias("post", "layouts/post.njk");

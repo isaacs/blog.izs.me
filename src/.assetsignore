@@ -1,0 +1,7 @@
+# The Worker imports these. They are not pages.
+redirects.json
+next-publish.json
+
+# Over the 25 MiB limit for one asset. The Worker serves it from
+# the R2 bucket.
+posts/2019/01/on-building-npm-and-hiring-a-ceo-founders-talk/founders-talk-61.mp3

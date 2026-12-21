@@ -1,0 +1,18 @@
+name = "blog-izs-me"
+main = "cloudflare/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "_site"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# Holds the files that are too large to be assets. Each key is the
+# URL path with no leading slash.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "blog-izs-me-media"
+
+[triggers]
+crons = ["*/15 * * * *"]

@@ -1,0 +1,43 @@
+# When more than one rule matches, Cloudflare joins the values. So
+# each rule after the first removes the default Cache-Control before
+# it sets its own.
+
+# everything by default, cache 1 week
+/*
+  Document-Policy: js-profiling
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  Cache-Control: public, max-age=604800
+
+# root, only cache for 1 hour
+https://:host/
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+# cache feeds 1 month
+/feed/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+# almost never changes, cache 90 days
+/robots.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=7776000
+
+# hasn't changed since 2005, cache forever
+/favicon.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=315360000
+
+# old posts, cache forever
+/200*
+  ! Cache-Control
+  Cache-Control: public, max-age=315360000
+/201*
+  ! Cache-Control
+  Cache-Control: public, max-age=315360000
+
+# recent posts, cache 1 day
+/202*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
