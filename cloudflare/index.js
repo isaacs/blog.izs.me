@@ -49,6 +49,11 @@ const media = async (request, env, key) => {
   return new Response(object.body, { status: 206, headers });
 };
 
+const notFound = async (url, env) => {
+  const res = await env.ASSETS.fetch(new URL("/404", url));
+  return new Response(res.body, { status: 404, headers: res.headers });
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -65,8 +70,7 @@ export default {
     }
     return (
       (await media(request, env, url.pathname.slice(1))) ??
-      // the 404 page
-      env.ASSETS.fetch(request)
+      notFound(url, env)
     );
   },
 
