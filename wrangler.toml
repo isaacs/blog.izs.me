@@ -3,6 +3,10 @@ main = "cloudflare/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+[[routes]]
+pattern = "blog.izs.me"
+custom_domain = true
+
 [assets]
 directory = "_site"
 binding = "ASSETS"
