@@ -21,39 +21,45 @@ type: text
 
 <p>To create a class, I usually do something like this, which takes the essence of the Module Pattern and uses it to create a reusable class.</p>
 
-<p><code class="block javascript">(function () {<br/>
+```javascript
+(function () {
   // these are properly private static, not just private
-  // but with scope correction, that's good enough for functions.<br/>
+  // but with scope correction, that's good enough for functions.
   // private function, called with privateFunction.call(this, a, b, c);
   var privateFunction = function (a, b) {
     this.a = a;
     this.b = b;
-  };<br/>
+  };
   // private static data.  Shared between all instances!
-  var privateStaticData = "I'm private and static.  All instances share me.";<br/>
+  var privateStaticData = "I'm private and static.  All instances share me.";
+
   YAHOO.myProject.myClass = function (a, b, id) {
     // a and b are public, since they're set on this.
     this.a = a;
     this.b = b;
     YAHOO.myProject.myClass.instances[id] = this;
-  };<br/>
-  YAHOO.myProject.myClass.instances = {};<br/>
+  };
+
+  YAHOO.myProject.myClass.instances = {};
   YAHOO.myProject.myClass.prototype = {
     myPublicProperty : "I'm accessible as <object reference>.myPublicProperty.",
     myPublicMethod : function () {
       var a = (new Date()).getTime();
-      var b = a + 10000;<br/>
+      var b = a + 10000;
       // note the way that private functions are called.
       privateFunction.call(this, a, b);
     }  
-  };<br/>
-})(); // close the closure and execute the code.<br/>
+  };
+})(); // close the closure and execute the code.
+
 // later on...
+
 (function () {
   var myInstance = new YAHOO.myProject.myClass(1,2,'blahblah');
   // now you can deal with it as "myInstance" within this closure,
   // or as YAHOO.myProject.myClass.instances.blahblah elsewhere.
-})();</object></code></p>
+})();
+```
 
 <p>(When in doubt, wrap it in a closure.  <a href="http://yuiblog.com/blog/2006/06/01/global-domination/">Global variables are evil.</a>)</p>
 
