@@ -38,9 +38,15 @@ export default function (eleventyConfig) {
   // Add plugins
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginSyntaxHighlight);
-  eleventyConfig.addPassthroughCopy(
-    "src/**/*.{jpg,png,gif,mp3,mp4,pdf,css,ico,woff2}"
-  );
+  const media = "*.{jpg,png,gif,mp3,mp4,pdf,css,ico,woff2}";
+  if (process.env.ELEVENTY_RUN_MODE === "build") {
+    // Leave out the drafts. The dev server still shows them.
+    eleventyConfig.ignores.add("src/drafts/");
+    eleventyConfig.addPassthroughCopy(`src/${media}`);
+    eleventyConfig.addPassthroughCopy(`src/!(drafts)/**/${media}`);
+  } else {
+    eleventyConfig.addPassthroughCopy(`src/**/${media}`);
+  }
   eleventyConfig.addPassthroughCopy("src/_headers");
   eleventyConfig.addPassthroughCopy("src/.assetsignore");
 
