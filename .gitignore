@@ -4,8 +4,6 @@ src/drafts/*
 !src/drafts/.gitignore
 .drafts/
 
-# Local Netlify folder
-.netlify
 .env
 
 # Local wrangler state

@@ -24,7 +24,7 @@ mv src/drafts ./.drafts
 
 rm -rf _site
 npm run build
-netlify deploy --prod --no-build
+wrangler deploy
 
 mv .drafts src/drafts
 

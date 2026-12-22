@@ -10,7 +10,7 @@ tags:
 This is the blog of [Isaac Z. Schlueter](https://izs.me).
 
 It is staticly generated using [11ty](https://www.11ty.dev/), and
-hosted on Netlify. It started as the [eleventy base blog
+hosted on Cloudflare. It started as the [eleventy base blog
 template](https://github.com/11ty/eleventy-base-blog), but has
 changed a lot since.
 
