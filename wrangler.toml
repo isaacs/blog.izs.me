@@ -19,5 +19,7 @@ run_worker_first = ["/"]
 binding = "MEDIA"
 bucket_name = "blog-izs-me-media"
 
+# cloudflare/deploy.js adds a timer when a post has a future date.
+# A deploy with no such post removes the timer.
 [triggers]
-crons = ["*/15 * * * *"]
+crons = []

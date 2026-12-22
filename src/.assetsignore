@@ -1,4 +1,4 @@
-# The Worker imports these. They are not pages.
+# The Worker and the deploy script read these. They are not pages.
 redirects.json
 next-publish.json
 

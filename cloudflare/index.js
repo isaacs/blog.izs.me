@@ -2,17 +2,14 @@
 //
 // Cloudflare serves the files in _site directly. This code runs only
 // for the home page, and when no file matches the request path. It
-// also runs on a timer, to start a build when a scheduled post comes
-// due.
+// also runs on the timer that cloudflare/deploy.js sets, to start a
+// build when a post with a future date comes due.
 //
 // DEPLOY_HOOK_URL is a secret. It is the URL of a Workers Builds
 // deploy hook for the main branch.
 
 // Old path to current URL. Built by src/redirects.njk.
 import redirects from "../_site/redirects.json";
-// Time in ms of the earliest post that the build left out because
-// its date is in the future, or null. Built by .eleventy.js.
-import nextPublish from "../_site/next-publish.json";
 
 const lookup = (pathname) => {
   const path = pathname.replace(/\)$/, "").replace(/\/+$/, "");
@@ -75,7 +72,6 @@ export default {
   },
 
   async scheduled(_event, env) {
-    if (nextPublish === null || Date.now() < nextPublish) return;
     const res = await fetch(env.DEPLOY_HOOK_URL, { method: "POST" });
     if (!res.ok) {
       throw new Error(`${res.status} ${await res.text()}`);

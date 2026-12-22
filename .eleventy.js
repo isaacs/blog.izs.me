@@ -18,8 +18,8 @@ export default function (eleventyConfig) {
   eleventyConfig.setUseGitIgnore(false);
   // Leave out anything dated in the future. The scheduled deploy
   // publishes it when its date comes. The dev server still shows it.
-  // The Worker in cloudflare/index.js reads next-publish.json to know
-  // when to start the next build.
+  // cloudflare/deploy.js reads next-publish.json to know when the
+  // next build must run.
   let nextPublish = null;
   eleventyConfig.addPreprocessor("future", "*", (data) => {
     const date = new Date(data.date);

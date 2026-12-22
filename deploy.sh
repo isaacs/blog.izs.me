@@ -15,6 +15,6 @@ fi
 
 rm -rf _site
 npm run build
-wrangler deploy
+node cloudflare/deploy.js
 
 git push origin main
