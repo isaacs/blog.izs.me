@@ -224,6 +224,10 @@ const oembed = (arg, api, url) => {
         /* istanbul ignore next */
         done('')
       }
+    }).catch(er => {
+      // this done() does nothing if the cached copy was used above
+      console.error('failed doing oembed', oe, er)
+      done('')
     })
   }).then(data => media(arg, data))))
     .then(content => content.join('\n'))
