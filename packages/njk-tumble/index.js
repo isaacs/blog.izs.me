@@ -209,7 +209,7 @@ const oembed = (arg, api, url) => {
     const oe = oembedRoot + encodeURIComponent(url) + '&maxwidth=' + arg.maxWidth
     const cacheFile = resolve(cache, hash(oe))
     try {
-      done(readFileSync(cacheFile, 'utf8'))
+      return done(readFileSync(cacheFile, 'utf8'))
     } catch (e) {}
     fetch(oe).then(async res => {
       if (res.status !== 200)
@@ -225,7 +225,6 @@ const oembed = (arg, api, url) => {
         done('')
       }
     }).catch(er => {
-      // this done() does nothing if the cached copy was used above
       console.error('failed doing oembed', oe, er)
       done('')
     })
