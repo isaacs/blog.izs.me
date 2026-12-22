@@ -35,30 +35,36 @@ type: text
 
 <p>For example, this will cause a leak:</p>
 
-<p><code class="block">(function(){
+```js
+(function(){
 var obj={b:document.body};
 document.body.o=obj; // ← circular link is created.  document.body.o.b === document.body
-})();</code></p>
+})();
+```
 
 <p>If you set either obj.doc.body or body.o to NULL, then you&rsquo;ll break the circular chain, and IE 6 will reclaim the memory.</p>
 
 <p>The cycle doesn&rsquo;t have to be so small.  Even a chain of many steps can cause a leak if it is not broken.  This will cause a leak, too:</p>
 
-<p><code class="block">(function(){
+```js
+(function(){
 var d={b:document.body}
 var obj={doc:d}; // ← obj.doc.b === document.body
 document.body.o=obj; // ← Circular loop: document.body.o.doc.b === document.body
-})();</code></p>
+})();
+```
 
 <p>Sometimes the references aren&rsquo;t explicit, but are created by a scope closure.  (This may be part of the thinking behind the assertion that closures cause memory leaks.)  For example, this will also leak:</p>
 
-<p><code class="block">(function(){
+```js
+(function(){
 var b=document.body; // ← create a reference to document.body inside of the outer scope.
 b.onclick=function() { // ← b.onclick refers to a function.
   // this function can access "b" due to closure
   // do something...
 };
-})();</code></p>
+})();
+```
 
 <p>The anonymous function is assigned to <code>document.body.onclick</code>.  Due to the scope closure, there is a reference (<code>b</code>) created inside of the anonymous function that points back at document.body.  This creates a circular condition that confounds and befuddles the MSIE garbage collector just like the other examples above.</p>
 
@@ -68,7 +74,8 @@ b.onclick=function() { // ← b.onclick refers to a function.
 
 <p>However, it&rsquo;s sometimes extremely convenient to have circular link.  Consider this example:</p>
 
-<p><code class="block">(function(){
+```js
+(function(){
 var doSomething=function(e) {
   this.innerHTML='did something!';
   this.object.doSomethingElse(this.customPropertyOfSomeKind);
@@ -76,7 +83,8 @@ var doSomething=function(e) {
 myDomNode.object=new myObject();
 myDomNode.customPropertyOfSomeKind={some:'data object'};
 YAHOO.util.Event.addListener(myDomNode,'click',doSomething);
-})();</code></p>
+})();
+```
 
 <p>Now, if myObject has any reference to myDomNode (even if it refers to something that refers to something else &hellip; that refers to myDomNode), you&rsquo;ll leak memory.</p>
 
@@ -93,7 +101,8 @@ If you understand how they work and why they happen, you can save yourself a lot
 
 <p>Third, if you must cause circular references in your code, be responsible about it.  Save a reference to each afflicted DOM node, and break the cycles on window unload.  I often do something like this:</p>
 
-<p><code class="block">(function(){
+```js
+(function(){
 var unLoaders=[];
 myDomNode.object=new myObject(); // ← let's say that this creates a leak somewhere
 unLoaders.push(myDomNode); // ← save it for later
@@ -105,7 +114,8 @@ var unload=function(){
 };
 // run the unload function on window.unload
 YAHOO.util.Event.addListener(window,'unload',unload);
-})();</code></p>
+})();
+```
 
 <h3>Memory Leaks and <acronym title="Asynchronous Javascript And Xml">Ajax</acronym>/<acronym title="XmlHttpRequest">XHR</acronym></h3>
 
@@ -113,13 +123,15 @@ YAHOO.util.Event.addListener(window,'unload',unload);
 
 <p>So, why do AJAX apps leak memory so badly if you don&rsquo;t use a polling mechanism?  Consider the &ldquo;typical&rdquo; XHR code pattern:</p>
 
-<p><code class="block">(function(){
+```js
+(function(){
 var x=getXHRobject();
 x.onreadystatechange=function() { // ← create link from x (COM object) to anonymous function
   if(x.readystate==4){ // ← reference to x exists inside function scope, creating circular link.
     // do something.
   }
 };
-})();</code></p>
+})();
+```
 
 <p>The XmlHttpRequest object is treated in Javascript much like a DOM node.  (More precisely, this problem affects all COM objects, including DOM nodes.)  If you attach an onreadystatechange handler to it, you&rsquo;ve created a circular loop.  The standard means of breaking these chains won&rsquo;t work.  The YUI connection lib polls the object&rsquo;s readystate until it is done, and then calls your success function.  (If it times out or gets an error, it calls your failure function.)  Since there&rsquo;s no onreadystatechange listener, there&rsquo;s no circular reference, and thus, no memory leak.</p>

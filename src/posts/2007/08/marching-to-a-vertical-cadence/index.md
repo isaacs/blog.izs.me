@@ -21,10 +21,12 @@ type: text
 
 <p>Set the font size to 16px in the HTML element, and add the background image:</p>
 
-<p><code class="block">html {
+```css
+html {
   background:#fafafa url(line.png) top repeat;
   font-size:16px;
-}</code></p>
+}
+```
 
 <p>Once everything works, you can pull out the line and the fixed px font-size, and let it resize to whatever the user has set in their browser.  Since everything will be based on ems, it will all scale up and down to any size.  If you sniff the CSS on this page, you&rsquo;ll see that I apply this rule whenever the &ldquo;show-lines&rdquo; class is on the HTML element.</p>
 
@@ -38,10 +40,12 @@ type: text
     <li>Go to 5 decimal places when you get numbers that repeat.  Browsers only look at the first 4, but most of them will round rather than truncate, so the additional number is worth having.</li>
 </ol><p>So, for example, on the body text, I wanted to have simple double-spacing.  So, this rule was fine:</p>
 
-<p><code class="block">p {
+```css
+p {
   font-size: 1em;
   line-height:2;
-}</code></p>
+}
+```
 
 <p>On some elements, I wanted to drop down the font size a bit, say to 70% of normal body text (or 0.7em.)  If the element had a line-height of 1, and its font-size is 0.7em, then that&rsquo;s a problem, because 0.7 * ( 1 ) = 0.7, which is not a whole number.  If we want to make this element take up 1 row on the baseline grid, then we can say that 0.7 * ( x ) = 1, and solve for x, the line-height.  In this case, 1/0.7 = 1.428571, so we set the line-height to that value, and end up with small text that takes up 1 line on the grid.</p>
 
@@ -63,12 +67,16 @@ type: text
 
 <p>For example, let&rsquo;s say that we have an element with a font size of 0.6em, and we want to move it down 1.5ems.  (In the baseline graphic, that would be moving it down 1.5 &ldquo;red lines&rdquo;.)  So, the ratio looks like this:</p>
 
-<p><code class="block">1.5 * 1 = x * 0.6
-1.5 / 0.6 = x = 2.5</code></p>
+```
+1.5 * 1 = x * 0.6
+1.5 / 0.6 = x = 2.5
+```
 
 <p>so we have to give the element a padding or margin of 2.5em.  The simplified formula is:</p>
 
-<p><code class="block">distance / font-size = correct em measurement</code></p>
+```
+distance / font-size = correct em measurement
+```
 
 <p>I find that, as I have this style live and notice little errors that need correcting, I&rsquo;m using that formula quite a bit.</p>
 

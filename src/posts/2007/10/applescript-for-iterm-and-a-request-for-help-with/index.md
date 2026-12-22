@@ -17,7 +17,8 @@ type: text
     <li>A third sitting in my code folder to do CVS updates, open files, grep for stuff, etc.  This is &ldquo;cvser&rdquo;.</li>
 </ol><p>Of course, it&rsquo;s a pain to go through the steps to set all this up.  So, I wrote this Applescript, and it does it all:</p>
 
-<p><code class="block applescript">tell Application "iTerm"
+```
+tell Application "iTerm"
   activate
   set myterm to (make new terminal)
   tell myterm
@@ -45,21 +46,24 @@ on open_tab(command)
       write text command
     end tell
   end tell
-end run_command</code></p>
+end run_command
+```
 
 <p>The only problem is, it requests a password when it ssh'es into my dev box and changes to the project root.  So, that whole piece falls down.</p>
 
 <p>Anyone out there in geek land know of a way to make an Applescript respond to things like that?  Something like this:</p>
 
-<p><code class="block applescript broken">whenever the last line is "Password:" then
+```
+whenever the last line is "Password:" then
   write text returned of (display dialog "Password:" default answer "")
-end if</code></p>
+end if
+```
 
 <h3>Update:</h3>
 
 <p>Turns out, what I suggested is pretty close to what works.  However, since there&rsquo;s no event to listen for that would tell the script that the display has been updated, it takes a bit of fudging, and doesn&rsquo;t always work perfectly.  Basically, you put <code>@@@PASSWORD@@@</code> in the list of commands where you may expect a password prompt, and it&rsquo;ll wait for a second and display a dialog if necessary.</p>
 
-<p><code class="block applescript">
+```
 on open_tab(command)
   set commands to paragraphs in command
   
@@ -87,6 +91,7 @@ on open_tab(command)
     end repeat
     
   end tell
-end open_tab</code></p>
+end open_tab
+```
 
 <p>Get the finished product: <a href="http://foohack.com/blog/wp-content/uploads/2007/10/workspace.applescript" title="Applescript for iTerm">Applescript for iTerm</a>.  You&rsquo;ll want to change up the specific commands up near the top, of course.</p>

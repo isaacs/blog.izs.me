@@ -25,9 +25,11 @@ type: text
 
 <p>Of course, that&rsquo;ll break if you use a different terminal setting on another program, so Higgaion suggested putting this into your .vimrc or .exrc instead:</p>
 
-<p><code class="block rc">if $TERM_PROGRAM == 'iTerm.app'
+```
+if $TERM_PROGRAM == 'iTerm.app'
 set term=linux
-endif</code></p>
+endif
+```
 
 <p>However, the same problem occurs when using the <code>more</code> and <code>less</code> commands&mdash;the arrow keys are broken, but the hjkl keys worked just like they do in Vi. Since there&rsquo;s no <code>.morerc</code> or <code>.lessrc</code> to set the term variable, I was dismayed.</p>
 

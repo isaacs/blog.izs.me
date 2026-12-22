@@ -22,9 +22,11 @@ type: text
 
 <p>When I do this, I can&rsquo;t stand for the columns to change widths.  It drives me crazy.  I add this to my CSS almost every time:</p>
 
-<p><code class="block css">#doc {
+```css
+#doc {
   width:950px;
-}</code></p>
+}
+```
 
 <p>When I say that it&rsquo;s the &ldquo;only thing that&rsquo;s wrong with grids.css,&rdquo; I really mean it.  I can&rsquo;t praise it enough, and highly recommend that every developer use it on every page they build.  But fix the width.</p>
 

@@ -15,8 +15,10 @@ type: text
 
 <p>Mozilla doesn&rsquo;t support inline-block at all, but they have -moz-inline-stack which is about the same.  Fair enough, since no one else understands -moz-inline-block, you can just do this:</p>
 
-<p><code class="block css">display:-moz-inline-stack;
-display:inline-block;</code></p>
+```css
+display:-moz-inline-stack;
+display:inline-block;
+```
 
 <p>If you put inline-block after -moz-inline-stack, then Moz will start using the &ldquo;right&rdquo; one <a title="That is, with version 3" href="http://developer.mozilla.org/en/docs/Firefox_3_for_developers">when it supports it</a>.</p>
 
@@ -26,10 +28,12 @@ display:inline-block;</code></p>
 
 <p>Here&rsquo;s the code, in all its brief loveliness:</p>
 
-<p><code class="css block">display:-moz-inline-stack;
+```css
+display:-moz-inline-stack;
 display:inline-block;
 zoom:1;
-*display:inline;</code></p>
+*display:inline;
+```
 
 <p>From there, it pays to learn a thing or two about <a href="http://www.w3.org/TR/CSS21/visudet.html#propdef-vertical-align">the vertical-align property</a>.  It lets you do lovely things like <a href="http://foohack.com/tests/vertical-align/image-labels.html">this</a>.</p>
 
@@ -49,8 +53,10 @@ zoom:1;
 
 <p>Since inline block elements wrap and flow like inline content, that means that they also respect white space like words on a page would.  That is, if there is <em>any</em> whitespace between two inline-block elements, then a single space will be added between two inline-block elements.  If this causes a problem, you can either remove the whitespace or comment it out like so:</p>
 
-<p><code class="html block">&lt;/div&gt;&lt;!--
---&gt;&lt;div&gt;</code></p>
+```html
+</div><!--
+--><div>
+```
 
 <p>All in all, the caveats are pretty easy to work around, and the benefits allow for some really cool stuff that would be almost impossible or very difficult otherwise.</p>
 

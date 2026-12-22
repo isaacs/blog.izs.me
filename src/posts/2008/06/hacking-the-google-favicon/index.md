@@ -87,11 +87,15 @@ type: text
 
 <p>All in all, that took probably less than 10 minutes.  But you can do this step even faster by just downloading the <a href="http://foohack.com/blog/wp-content/uploads/2008/06/old-google-favicon.tgz">Old Google Favicon</a>.  Extract it in Terminal or iTerm by doing this:</p>
 
-<p><code class="bash block">tar -xzvf old-google-favicon.tgz</code></p>
+```bash
+tar -xzvf old-google-favicon.tgz
+```
 
 <p>You&rsquo;ll get a file called <code>old-google-favicon.ico</code>.  Put that under the &ldquo;Sites&rdquo; folder in your home directory.  If you just un-tarred it using the command above, then it would be:</p>
 
-<p><code class="bash block">mv old-google-favicon.ico ~/Sites/</code></p>
+```bash
+mv old-google-favicon.ico ~/Sites/
+```
 
 <h3>Turn on Apache</h3>
 
@@ -103,11 +107,15 @@ type: text
 
 <p>Try hitting <a href="http://localhost/">localhost</a> again.  If it still doesn&rsquo;t work, then do this in a terminal:</p>
 
-<p><code class="block bash">sudo apachectl graceful</code></p>
+```bash
+sudo apachectl graceful
+```
 
 <p>If that doesn&rsquo;t work, try:</p>
 
-<p><code class="block bash">sudo apache2ctl graceful</code></p>
+```bash
+sudo apache2ctl graceful
+```
 
 <p>If it&rsquo;s still not working, sorry, don&rsquo;t know what to tell ya.  Good luck.</p>
 
@@ -125,22 +133,28 @@ type: text
 
 <p>Each of these lines have to be in there somewhere.  If they&rsquo;re missing, add them.  If they&rsquo;re commented-out, un-comment them.</p>
 
-<p><code class="block apache">LoadModule proxy_module modules/mod_proxy.so
+```apacheconf
+LoadModule proxy_module modules/mod_proxy.so
 LoadModule proxy_connect_module modules/mod_proxy_connect.so
 LoadModule proxy_http_module modules/mod_proxy_http.so
 LoadModule ssl_module modules/mod_ssl.so
 LoadModule proxy_balancer_module modules/mod_proxy_balancer.so
-LoadModule rewrite_module modules/mod_rewrite.so</code></p>
+LoadModule rewrite_module modules/mod_rewrite.so
+```
 
 <p>If you notice that these rules look &ldquo;out of place&rdquo; for the stuff that&rsquo;s already there, then modify to match.  For example, if the other rules are all loading the .so files out of &ldquo;libexec&rdquo;, then change &ldquo;modules&rdquo; to &ldquo;libexec&rdquo;.</p>
 
 <p>Restart apache by running this command in a terminal:</p>
 
-<p><code class="block bash">sudo apachectl graceful</code></p>
+```bash
+sudo apachectl graceful
+```
 
 <p>If it tells you that the server couldn&rsquo;t be restarted, try this to get a more helpful error message:</p>
 
-<p><code class="block bash">sudo apachectl configtest</code></p>
+```bash
+sudo apachectl configtest
+```
 
 <p>If it&rsquo;s not working, sorry, don&rsquo;t know what to tell ya.  You may need to install some of the required modules using the apxs utility.</p>
 
@@ -156,15 +170,19 @@ LoadModule rewrite_module modules/mod_rewrite.so</code></p>
 
 <p>In a terminal, run this:</p>
 
-<p><code class="bash block">nslookup <a href="http://www.google.com">www.google.com</a></code></p>
+```bash
+nslookup www.google.com
+```
 
 <p>You&rsquo;re looking for the &ldquo;Address&rdquo; lines, not the &ldquo;Server&rdquo; line.  In <a href="http://foohack.com/tests/bash_extras">my bash profile</a>, I have a handy shortcut for this, so I just type <code class="bash">getip <a href="http://www.google.com">www.google.com</a></code> to see the results from both nslookup and ping.</p>
 
 <p>Make a note of those IP addresses.  As of this writing, from my location, I got these:</p>
 
-<p><code class="block">66.249.89.104
+```
+66.249.89.104
 66.249.89.147
-66.249.89.99</code></p>
+66.249.89.99
+```
 
 <p>We&rsquo;re actually going to define a load balancer to distribute your requests between these three.  While that&rsquo;s probably overkill, part of the benefit of this is educational, and that&rsquo;s what a proxy would normally do.</p>
 
@@ -172,15 +190,21 @@ LoadModule rewrite_module modules/mod_rewrite.so</code></p>
 
 <p>Open up your <code>/etc/hosts</code> file in a text editor, and add this line:</p>
 
-<p><code class="block hosts">127.0.0.1 <a href="http://www.google.com">www.google.com</a></code></p>
+```hosts
+127.0.0.1 www.google.com
+```
 
 <p>Then, in a terminal, run this command to refresh your IP caches:</p>
 
-<p><code class="block bash">lookupd -flushcache</code></p>
+```bash
+lookupd -flushcache
+```
 
 <p>Bring up <a href="http://www.google.com">www.google.com</a> in a web browser, and you should be looking at that default Apache page again.  If so, you&rsquo;re on track.  If not, figure out what went wrong.  You can see if Apache is in trouble by running this command and then hitting the url again:</p>
 
-<p><code class="bash block">tail -f /var/log/apache2/error_log</code></p>
+```bash
+tail -f /var/log/apache2/error_log
+```
 
 <p>MacPorts users: <code class="bash">tail -f /opt/local/apache2/logs/error_log</code></p>
 
@@ -194,19 +218,19 @@ LoadModule rewrite_module modules/mod_rewrite.so</code></p>
 
 <p>Stuff that you may need to change wrapped in <strong>strong tags</strong>.</p>
 
-<p><code class="block apache">#google proxy stuff
+<pre class="language-apacheconf"><code class="language-apacheconf">#google proxy stuff
 Listen 443
 SSLPassPhraseDialog builtin
 SSLSessionCache dbm:/var/run/ssl_scache
 SSLMutex file:/var/run/ssl_mutex
 SSLRandomSeed startup builtin
-&lt;VirtualHost <em>:80&gt;
+&lt;VirtualHost *:80&gt;
     # the place where you put the .ico file.
     DocumentRoot <strong>/Users/isaacs/Sites/</strong>
     ProxyPreserveHost On
     ProxyRequests Off
     ServerName <a href="http://www.google.com">www.google.com</a>
-    &lt;LocationMatch .</em>&gt;
+    &lt;LocationMatch .*&gt;
         Order deny,allow
         Allow from 127.0.0.1
     &lt;/LocationMatch&gt;
@@ -221,7 +245,7 @@ SSLRandomSeed startup builtin
     SSLCertificateKeyFile <strong>ssl.key/server.key</strong>
     # correction for browsers that don't always handle SSL connections well
     # You don't really use MSIE on your own machine, though, do you??
-    SetEnvIf User-Agent ".<em>MSIE.</em>" \
+    SetEnvIf User-Agent ".*MSIE.*" \
         nokeepalive ssl-unclean-shutdown \
         downgrade-1.0 force-response-1.0
     SSLProxyEngine on
@@ -239,13 +263,13 @@ SSLRandomSeed startup builtin
     RewriteRule /favicon.ico /old-google-favicon.ico [L]
     ProxyPass / balancer://googlecluster/
 &lt;/VirtualHost&gt;
-&lt;VirtualHost <em>:443&gt;
+&lt;VirtualHost *:443&gt;
     # the place where you put the .ico file.
     DocumentRoot <strong>/Users/isaacs/Sites/</strong>
     ProxyPreserveHost On
     ProxyRequests Off
     ServerName <a href="http://www.google.com">www.google.com</a>
-    &lt;LocationMatch .</em>&gt;
+    &lt;LocationMatch .*&gt;
         Order deny,allow
         Allow from 127.0.0.1
     &lt;/LocationMatch&gt;
@@ -267,22 +291,26 @@ SSLRandomSeed startup builtin
     SSLCertificateKeyFile <strong>ssl.key/server.key</strong>
     # correction for browsers that don't always handle SSL connections well
     # You don't really use MSIE on your own machine, though, do you??
-    SetEnvIf User-Agent ".<em>MSIE.</em>" \
+    SetEnvIf User-Agent ".*MSIE.*" \
         nokeepalive ssl-unclean-shutdown \
         downgrade-1.0 force-response-1.0
     SSLProxyEngine on
     RewriteEngine On
     RewriteRule /favicon.ico /old-google-favicon.ico [L]
     ProxyPass / balancer://googlecluster/
-&lt;/VirtualHost&gt;</code></p>
+&lt;/VirtualHost&gt;</code></pre>
 
 <p>Save the file, and then restart Apache:</p>
 
-<p><code class="block bash">sudo apachectl graceful</code></p>
+```bash
+sudo apachectl graceful
+```
 
 <p>Again, if it doesn&rsquo;t work, try this to figure out what&rsquo;s wrong:</p>
 
-<p><code class="block bash">sudo apachectl configtest</code></p>
+```bash
+sudo apachectl configtest
+```
 
 <h4>Test</h4>
 

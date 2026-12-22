@@ -51,13 +51,17 @@ type: text
 
 <p>Comment your code, yes, yes, you hear it all the time. But don&rsquo;t write comments that say <em>how</em> something is done.  Write comments that say <em>why</em>, and let the code speak for itself.  The only thing worse than this:</p>
 
-<p><code class="block">// increment i by 1
-i += 1;</code></p>
+```js
+// increment i by 1
+i += 1;
+```
 
 <p>is this:</p>
 
-<p><code class="block">// increment i by 1
-i += 2;</code></p>
+```js
+// increment i by 1
+i += 2;
+```
 
 <p>When you write comments that describe how instead of describing why, over time you inevitably end up with comments that lie, because code is much more likely to change than comments.  Let the code say what it does.  You just have to say why it does what it does.</p>
 

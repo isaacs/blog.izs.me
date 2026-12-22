@@ -29,13 +29,15 @@ type: text
 
 <p>Eventually, I had my profile so tricked out that it was hideously painful to have to work on a machine that didn&rsquo;t have my shortcuts.  Without my customized prompt, I&rsquo;d get really confused about which directory I was currently in, and have to type <code>pwd</code> every three seconds just to not get lost.  The sequence would usually go like this:</p>
 
-<p><code class="block">$ la
--bash: la: command not found
+```
 $ la
 -bash: la: command not found
 $ la
 -bash: la: command not found
-$ alias la="ls -laF"</code></p>
+$ la
+-bash: la: command not found
+$ alias la="ls -laF"
+```
 
 <p>Those first few entries of <code>la</code> were accompanied by plenty of growling and confusion, <em>every. single. time.</em></p>
 

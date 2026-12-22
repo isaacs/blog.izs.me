@@ -22,7 +22,8 @@ type: text
 
 <p>Listen, CSS.  You have curly braces, why not use them?  The cascade is a nice feature, as is the default <code>inherit</code> value for most properties, but they&rsquo;re not enough.  This would be so lovely:</p>
 
-<p><code class="block css">.some-module {
+```css
+.some-module {
       font-weight:bold;
       text-align:right;
       p {
@@ -32,11 +33,13 @@ type: text
       h3 {
             font-size:200%;
       }
-}</code></p>
+}
+```
 
 <p>Instead, we have to type <code>.some-module</code> over and over for every bloody rule.</p>
 
-<p><code class="block css">.some-module {
+```css
+.some-module {
       font-weight:bold;
       text-align:right;
 }
@@ -46,11 +49,13 @@ type: text
 }
 .some-module h3 {
       font-size:200%;
-}</code></p>
+}
+```
 
 <p>If you use classes and descendant selectors properly on a sufficiently complicated page, you can get punished with very long selectors like this one from a site I&rsquo;m working on now: <code class="css">.nav .search a, .nav .search input, .nav .search .button, .nav .search label</code>.  Every freaking rule in the file has <code class="css">.nav .search</code> on the selector.  This simple addition to the spec would have made it so much better:</p>
 
-<p><code class="block css">.nav {
+```css
+.nav {
   .tabs {
     /* css for the "tabs" section of the .nav module <em>/
   }
@@ -64,7 +69,8 @@ type: text
       /</em> note the huge reduction in code to be typed! */
     }
   }
-}</code></p>
+}
+```
 
 <p>Almost every language supports some version of this kind of semantic inclusion, but for some reason, CSS was created in such a way that every rule lives in its own universe.  Lack of this feature makes CSS far less modular.</p>
 

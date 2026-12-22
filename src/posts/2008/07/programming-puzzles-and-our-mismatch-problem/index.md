@@ -32,7 +32,9 @@ type: text
 
 <p>Over a year after X left the company, one of the other guys found that he could reliably predict and fix crazy strange bugs by searching for the guy&rsquo;s initials in the codebase.  (There was a fairly strict rule about commenting changes in existing code, which, thankfully, X followed.)  I&rsquo;m talking real bone-headed stuff like:</p>
 
-<p><code class="vb block">If Len(".837") = 3 Then</code></p>
+```vb
+If Len(".837") = 3 Then
+```
 
 <p>When is &ldquo;.837&rdquo; <strong>ever</strong> 3 characters?!  To make matters worse, that <code class="vb">If</code> block was wrapping about 250 lines of code, some of it <em>essential to our customers getting paid</em>.  X was clearly operating in some kind of alternate universe.  Real <a href="http://thedailywtf.com">DailyWTF</a> type shit.  And, he was the kind of asshat who was nearly impossible to work with.  I mean, imagine any quality that a programmer needs to have, except for IQ, and he lacked it.  He was arrogant, rude, passive aggressive, and lazy.  He was a bully who would go out of his way to make people feel uncomfortable once he decided that he didn&rsquo;t like them.  Every design discussion was an Argument from Intimidation&mdash;either you agreed with his idea and stroked his ego, or you were an idiot, plain and simple.  He was good at (useless) puzzles, but his attention to detail in real work was beyond terrible.</p>
 
