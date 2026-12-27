@@ -116,8 +116,8 @@ paths through Our Lady's elliptically curved spacetime.
 
 If you would like a calendar with the specific moments of each of
 these events, [you can subscribe to this
-one](https://izs.me/solar-events.ics) in your calendar app of
-choice.
+one](https://gravitationism.izs.me/solar-events.ics) in your
+calendar app of choice.
 
 Note that the cross quarter days are not simply halfway between
 the relative solstice and equinox, because Our Lady Gravity
@@ -324,7 +324,8 @@ again.
 
 ## Seasonal Calendar
 
-[This](https://izs.me/seasonal-calendar) is a calendar of sorts.
+[The Wheel of the Year](https://gravitationism.izs.me) is based
+on the orientation of the Earth along its solar orbit.
 
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0,0,600,600" style="enable-background:new 0 0 600 600;" version="1.1">
 <defs/>
@@ -373,7 +374,7 @@ year. Notice what is happening with the seasons where you are.
 
 Feel Gravity directly, by separating heavy things from the Earth
 on a regular basis. Add the [solar events to your
-calendar](https://izs.me/solar-events.ics).
+calendar](https://gravitationism.izs.me/solar-events.ics).
 
 You'll get stronger, and more in touch with the nature all around
 you. Petty human grievances seem smaller. And at the end of your
