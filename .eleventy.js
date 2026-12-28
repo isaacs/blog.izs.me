@@ -1,4 +1,3 @@
-import { DateTime } from "luxon";
 import fs from "node:fs";
 import { dirname, resolve } from "node:path";
 import { inspect } from "node:util";
@@ -61,20 +60,17 @@ export default function (eleventyConfig) {
     return new GravitationismDate(dateObj).toString()
   });
 
-  eleventyConfig.addFilter("readableDate", (dateObj) => {
-    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy-LL-dd");
+  eleventyConfig.addFilter("isoDate", (dateObj) => {
+    return dateObj.toISOString().substring(0, 10)
   });
 
-  // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
-  eleventyConfig.addFilter("htmlDateString", (dateObj) => {
-    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy-LL-dd");
+  eleventyConfig.addFilter("readableDate", (dateObj) => {
+    return new GravitationismDate(dateObj).shortString
   });
 
   const old = new Date(new Date() - 1000 * 60 * 60 * 24 * 365 * 10)
   eleventyConfig.addFilter("oldPost", (dateObj) => {
     if (dateObj > old) return ""
-    //const rel = DateTime.fromJSDate(dateObj, { zone: "utc" })
-    //  .toRelative({ base: Date.now() });
     return `
 <blockquote class="warning">
 <p>Note: this content is very old (${ dateObj.toISOString().substring(0, 10)}).</p>
