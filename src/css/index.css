@@ -448,7 +448,11 @@ blockquote.warning {
   border-color: var(--red);
 }
 
-small a:target {
+p span[id*=-fn-] {
+  display: block;
+}
+
+small a:target, p span[id*=-fn-]:target {
   outline: 1px solid #f0f;
 }
 
