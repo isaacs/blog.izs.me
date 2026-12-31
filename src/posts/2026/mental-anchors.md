@@ -265,7 +265,7 @@ id="positive-biases-back-4">[4](#positive-biases-fn-4)</sup>
 this list, but "Everyone has reasons" is a broader thing that I
 actually say more often, and like a lot of Italian sayings,
 "<span lang="it" title="all tastes are tastes">tutti i gusti sono
-gusti</span> is lowkey snarky af. <a
+gusti</span>" is lowkey snarky af. <a
 href="#positive-biases-back-1">back</a></span>
 
 <span id="positive-biases-fn-2">2: The "wise italian saying"
