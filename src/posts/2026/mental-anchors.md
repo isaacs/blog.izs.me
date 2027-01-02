@@ -132,7 +132,7 @@ id="positive-biases-back-3">[3](#positive-biases-fn-3)</sup>
 
 One of the best ways I've found to short-circuit procrastination
 is to identify the [next physical
-action](/2026/08/5-point-request/#5.-verb-(next-action) that
+action](/2026/08/5-point-request/#5.-verb-(next-action)) that
 makes _any_ progress towards the goal. That's not to say that
 every such change will be an improvement ([see
 below](#not-every-change-is-an-improvement-but-every-improvement-is-a-change)),
